@@ -1,0 +1,26 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 2 items
+
+../tests/test_outputs.py .F                                              [100%]
+
+=================================== FAILURES ===================================
+________________________ test_report_has_correct_values ________________________
+
+    def test_report_has_correct_values():
+        report = json.loads(REPORT_PATH.read_text())
+        expected_total, expected_unique_ips, expected_top_paths = _expected_report()
+    
+        for key in ("total_requests", "unique_ips", "top_path"):
+>           assert key in report, f"report.json is missing required key '{key}'"
+E           AssertionError: report.json is missing required key 'total_requests'
+E           assert 'total_requests' in {'200': 5, '401': 1}
+
+/tests/test_outputs.py:42: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_report_exists_and_is_valid_json
+FAILED ../tests/test_outputs.py::test_report_has_correct_values - AssertionEr...
+========================= 1 failed, 1 passed in 0.03s ==========================

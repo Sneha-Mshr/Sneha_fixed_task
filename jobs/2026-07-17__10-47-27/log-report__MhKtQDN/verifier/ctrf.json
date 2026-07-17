@@ -1,0 +1,41 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 2,
+            "passed": 1,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1784265464.7731926,
+            "stop": 1784265464.8037243
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_report_exists_and_is_valid_json",
+                "status": "passed",
+                "duration": 0.0006017539990352816,
+                "start": 1784265464.785632,
+                "stop": 1784265464.7867208,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_report_has_correct_values",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0007540349997725571,
+                "start": 1784265464.7869642,
+                "stop": 1784265464.8030345,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_report_has_correct_values():\n        report = json.loads(REPORT_PATH.read_text())\n        expected_total, expected_unique_ips, expected_top_paths = _expected_report()\n    \n        for key in (\"total_requests\", \"unique_ips\", \"top_path\"):\n            assert key in report, f\"report.json is missing required key '{key}'\"\n    \n>       assert report[\"total_requests\"] == expected_total, (\n            f\"total_requests: expected {expected_total}, got {report['total_requests']}\"\n        )\nE       AssertionError: total_requests: expected 6, got 99999\nE       assert 99999 == 6\n\n/tests/test_outputs.py:44: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

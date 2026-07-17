@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-07-17__09-56-50",
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "log-report"
+        }
+    ]
+}
